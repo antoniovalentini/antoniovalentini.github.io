@@ -8,6 +8,10 @@ export default defineConfig({
   site: "https://antoniovalentini.com",
   integrations: [mdx(), pagefind()],
   compressHTML: true, // keep spaces between inline elements
+  image: {
+    layout: "constrained", // several sizes per image, the browser picks one
+    service: { entrypoint: "./src/lib/image-service.ts" },
+  },
   vite: {
     plugins: [tailwindcss()],
     build: {

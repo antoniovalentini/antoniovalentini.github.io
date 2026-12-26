@@ -2,6 +2,7 @@
 import { type CollectionEntry, getCollection, render } from "astro:content";
 import Layout from "@layouts/Layout.astro";
 import Container from "@components/Container.astro";
+import Lightbox from "@components/Lightbox.astro";
 import FormattedDate from "@components/FormattedDate.astro";
 import { readingTime } from "@lib/utils";
 import BackToPrevious from "@components/BackToPrevious.astro";
@@ -66,4 +67,5 @@ const { Content, headings } = await render(project);
       <Content />
     </article>
   </Container>
+  <Lightbox />
 </Layout>

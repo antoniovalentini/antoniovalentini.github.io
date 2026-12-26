@@ -1,0 +1,72 @@
+<dialog
+  id="lightbox"
+  aria-label="Image viewer"
+  class="h-dvh max-h-none w-screen max-w-none overflow-auto overscroll-contain bg-black/90 p-4 open:flex"
+>
+  <img alt="" class="m-auto max-h-full max-w-full shrink-0 cursor-pointer data-tall:max-h-none data-tall:max-w-[min(100%,600px)]" />
+  <button
+    aria-label="Close"
+    class="fixed right-4 top-4 grid size-10 cursor-pointer place-content-center rounded-sm bg-black/60 text-2xl text-white hover:bg-black"
+    >&times;</button
+  >
+</dialog>
+
+<style is:global>
+  html:has(#lightbox[open]) {
+    overflow: hidden;
+  }
+</style>
+
+<script>
+  const IMAGES = "article img:not(a img)";
+
+  // the images act as buttons, so make them reachable by keyboard too
+  document.addEventListener("astro:page-load", () => {
+    for (const img of document.querySelectorAll<HTMLImageElement>(IMAGES)) {
+      img.tabIndex = 0;
+      img.role = "button";
+      img.ariaHasPopup = "dialog";
+      if (!img.alt) img.ariaLabel = "Enlarge image";
+      img.style.cursor = "zoom-in";
+    }
+  });
+
+  function open(source: HTMLImageElement) {
+    const dialog = document.querySelector<HTMLDialogElement>("#lightbox");
+    const img = dialog?.querySelector("img");
+    if (!dialog || !img) return;
+    img.classList.remove("max-w-none!", "max-h-none!");
+    img.src = source.src; // src is the full-size version, srcset has the smaller ones
+    img.alt = source.alt;
+    // very tall images would be unreadable if fitted to the screen, so scroll them
+    img.toggleAttribute("data-tall", source.naturalHeight > source.naturalWidth * 2);
+    dialog.showModal();
+    dialog.scrollTo(0, 0);
+  }
+
+  document.addEventListener("click", ({ target }) => {
+    if (!(target instanceof Element)) return;
+    if (target.matches(IMAGES)) return open(target as HTMLImageElement);
+
+    const dialog = target.closest<HTMLDialogElement>("#lightbox");
+    if (!dialog) return;
+    // click the image to switch between fitted and actual size, anywhere else to close
+    if (target instanceof HTMLImageElement) {
+      const zoomed = target.classList.contains("max-w-none!");
+      if (zoomed || target.naturalWidth > target.clientWidth * 1.1) {
+        target.classList.toggle("max-w-none!");
+        target.classList.toggle("max-h-none!");
+        return;
+      }
+    }
+    dialog.close();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    if (event.target instanceof HTMLImageElement && event.target.matches(IMAGES)) {
+      event.preventDefault();
+      open(event.target);
+    }
+  });
+</script>
