@@ -4,7 +4,7 @@ Source for [antoniovalentini.com](https://antoniovalentini.com), my personal blo
 
 ## Run locally
 
-With Node.js and npm installed, run these commands from the repository root:
+With Node.js 22.23.4 or newer and npm installed, run these commands from the repository root:
 
 ```sh
 npm ci

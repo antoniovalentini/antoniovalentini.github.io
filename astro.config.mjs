@@ -7,8 +7,13 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   site: "https://antoniovalentini.com",
   integrations: [mdx(), pagefind()],
+  compressHTML: true, // keep spaces between inline elements
   vite: {
     plugins: [tailwindcss()],
+    build: {
+      // keep the vendor prefixes older Safari needs, e.g. for backdrop-filter
+      cssTarget: ["chrome111", "edge111", "firefox114", "safari16.4", "ios16.4"],
+    },
   },
   markdown: {
     shikiConfig: {
