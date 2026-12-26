@@ -13,7 +13,6 @@ tags:
   - unity
 ---
 
-import Latex from "@/components/Latex.astro";
 
 ---
 
@@ -46,23 +45,28 @@ And that's why, at line 7, we provide the x and y of the mouse position (multipl
 
 To understand that, we need to dust off some old mathematics memories and make use of some linear equation formulas. And so, given two lines:
 
-<Latex formula='y_1 = m_1x_1 + q_1 \\ y_2 = m_2x_2 + q_2'/>
+{/* y_1 = m_1x_1 + q_1 \\ y_2 = m_2x_2 + q_2 */}
+<math display="block"><mtable><mtr><mtd style="text-align: right; padding-right: 0"><mstyle scriptlevel="0" displaystyle="true"><msub><mi>y</mi><mn>1</mn></msub></mstyle></mtd><mtd style="text-align: left; padding-left: 0"><mstyle scriptlevel="0" displaystyle="true"><mrow><mo>=</mo><msub><mi>m</mi><mn>1</mn></msub><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>q</mi><mn>1</mn></msub></mrow></mstyle></mtd></mtr><mtr><mtd style="text-align: right; padding-right: 0"><mstyle scriptlevel="0" displaystyle="true"><msub><mi>y</mi><mn>2</mn></msub></mstyle></mtd><mtd style="text-align: left; padding-left: 0"><mstyle scriptlevel="0" displaystyle="true"><mrow><mo>=</mo><msub><mi>m</mi><mn>2</mn></msub><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><msub><mi>q</mi><mn>2</mn></msub></mrow></mstyle></mtd></mtr></mtable></math>
 
 and their respective slopes `m1` and `m2`, the angle between them is given by:
 
-<Latex formula='\varphi = \arctan \left| \dfrac{m_1 + m_2}{1 + (m_1 m_2)} \right|'/>
+{/* \varphi = \arctan \left| \dfrac{m_1 + m_2}{1 + (m_1 m_2)} \right| */}
+<math display="block"><mrow><mi>φ</mi><mo>=</mo><mi>arctan</mi><mo>⁡</mo><mrow class="abs"><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><msub><mi>m</mi><mn>1</mn></msub><mo>+</mo><msub><mi>m</mi><mn>2</mn></msub></mrow><mrow><mn>1</mn><mo>+</mo><mo stretchy="false">(</mo><msub><mi>m</mi><mn>1</mn></msub><msub><mi>m</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow></mfrac></mstyle></mrow></mrow></math>
 
 All right but, how do we go from the formula above to the Unity's one which basically is:
 
-<Latex formula='\tan (\varphi) = \left|\dfrac{y_2}{x_2}\right| \Rightarrow \varphi = \arctan \left|\dfrac{y_2}{x_2} \right|'/>
+{/* \tan (\varphi) = \left|\dfrac{y_2}{x_2}\right| \Rightarrow \varphi = \arctan \left|\dfrac{y_2}{x_2} \right| */}
+<math display="block"><mrow><mi>tan</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>φ</mi><mo stretchy="false">)</mo><mo>=</mo><mrow class="abs"><mstyle displaystyle="true" scriptlevel="0"><mfrac><msub><mi>y</mi><mn>2</mn></msub><msub><mi>x</mi><mn>2</mn></msub></mfrac></mstyle></mrow><mo>⇒</mo><mi>φ</mi><mo>=</mo><mi>arctan</mi><mo>⁡</mo><mrow class="abs"><mstyle displaystyle="true" scriptlevel="0"><mfrac><msub><mi>y</mi><mn>2</mn></msub><msub><mi>x</mi><mn>2</mn></msub></mfrac></mstyle></mrow></mrow></math>
 
 Simply by considering the first line as the x-axis, and the second one (the one pointing to the mouse) as passing from zero. That gives us the following:
 
-<Latex formula='\begin{aligned}y_1 &= m_1x_1 = 0 \Rightarrow m_1 = 0 \\ y_2 &= m_2x_2 \Rightarrow m_2 = \dfrac{y_2}{x_2}\end{aligned}'/>
+{/* \begin{aligned}y_1 &= m_1x_1 = 0 \Rightarrow m_1 = 0 \\ y_2 &= m_2x_2 \Rightarrow m_2 = \dfrac{y_2}{x_2}\end{aligned} */}
+<math display="block"><mtable><mtr><mtd style="text-align: right; padding-right: 0"><mstyle scriptlevel="0" displaystyle="true"><msub><mi>y</mi><mn>1</mn></msub></mstyle></mtd><mtd style="text-align: left; padding-left: 0"><mstyle scriptlevel="0" displaystyle="true"><mrow><mo>=</mo><msub><mi>m</mi><mn>1</mn></msub><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn><mo>⇒</mo><msub><mi>m</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow></mstyle></mtd></mtr><mtr><mtd style="text-align: right; padding-right: 0"><mstyle scriptlevel="0" displaystyle="true"><msub><mi>y</mi><mn>2</mn></msub></mstyle></mtd><mtd style="text-align: left; padding-left: 0"><mstyle scriptlevel="0" displaystyle="true"><mrow><mo>=</mo><msub><mi>m</mi><mn>2</mn></msub><msub><mi>x</mi><mn>2</mn></msub><mo>⇒</mo><msub><mi>m</mi><mn>2</mn></msub><mo>=</mo><mfrac><msub><mi>y</mi><mn>2</mn></msub><msub><mi>x</mi><mn>2</mn></msub></mfrac></mrow></mstyle></mtd></mtr></mtable></math>
 
 And by replacing slopes with their respective values, we end up with:
 
-<Latex formula='\varphi = \arctan \left|\dfrac{0 + \dfrac{y_2}{x_2}}{1 + (0\dfrac{y_2}{x_2})} \right| \Rightarrow \varphi = \arctan \left|\dfrac{y_2}{x_2} \right|'/>
+{/* \varphi = \arctan \left|\dfrac{0 + \dfrac{y_2}{x_2}}{1 + (0\dfrac{y_2}{x_2})} \right| \Rightarrow \varphi = \arctan \left|\dfrac{y_2}{x_2} \right| */}
+<math display="block"><mrow><mi>φ</mi><mo>=</mo><mi>arctan</mi><mo>⁡</mo><mrow class="abs"><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mn>0</mn><mo>+</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><msub><mi>y</mi><mn>2</mn></msub><msub><mi>x</mi><mn>2</mn></msub></mfrac></mstyle></mrow><mrow><mn>1</mn><mo>+</mo><mo stretchy="false">(</mo><mn>0</mn><mstyle displaystyle="true" scriptlevel="0"><mfrac><msub><mi>y</mi><mn>2</mn></msub><msub><mi>x</mi><mn>2</mn></msub></mfrac></mstyle><mo stretchy="false">)</mo></mrow></mfrac></mstyle></mrow><mo>⇒</mo><mi>φ</mi><mo>=</mo><mi>arctan</mi><mo>⁡</mo><mrow class="abs"><mstyle displaystyle="true" scriptlevel="0"><mfrac><msub><mi>y</mi><mn>2</mn></msub><msub><mi>x</mi><mn>2</mn></msub></mfrac></mstyle></mrow></mrow></math>
 
 ## Applying the simplified formula in Unity
 

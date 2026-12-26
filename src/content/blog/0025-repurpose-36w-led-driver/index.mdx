@@ -11,7 +11,6 @@ tags:
   - engineering
 ---
 
-import Latex from "@/components/Latex.astro";
 import Callout from "@/components/Callout.astro";
 
 <Callout type="warning">
@@ -40,7 +39,8 @@ What's left to check now is the constant current. I need a "dummy load" for that
 
 To simulate the "Happy Zone" of the driver (which is labeled at `54V`), we use Ohm's Law:
 
-<Latex formula='R = \dfrac{V}{I}'/>
+{/* R = \dfrac{V}{I} */}
+<math display="block"><mrow><mi>R</mi><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mi>V</mi><mi>I</mi></mfrac></mstyle></mrow></math>
 
 - Target Voltage: `54V`
 - Constant Current: `0.62A (620mA)`
@@ -48,7 +48,8 @@ To simulate the "Happy Zone" of the driver (which is labeled at `54V`), we use O
 
 A `90Ω` resistor should work well for this test, as long as it is rated for at least `50W` (I bought a `100W` one), since at `620mA` it will dissipate roughly `38W` of power:
 
-<Latex formula='P = I^2 \times R \approx 38\,\text{W}'/>
+{/* P = I^2 \times R \approx 38\,\text{W} */}
+<math display="block"><mrow><mi>P</mi><mo>=</mo><msup><mi>I</mi><mn>2</mn></msup><mo>×</mo><mi>R</mi><mo>≈</mo><mn>38</mn><mtext> </mtext><mtext>W</mtext></mrow></math>
 
 Luckily, it did work. In the following picture you can see the driver turned on, with my tester in series measuring `0.64A` of stable current.
 

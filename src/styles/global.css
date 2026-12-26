@@ -160,3 +160,23 @@ pre {
     width: 100%;
     height: 100%;
 }
+
+math[display="block"] {
+  font-size: 1.2em;
+  padding-block: 0.25em;
+}
+
+math[display="block"] mtd {
+  padding-block: 0.25em;
+}
+
+math mfrac > * {
+  padding-block: 0.15em;
+}
+
+/* absolute value bars: browsers only stretch "|" if a math font is installed */
+math .abs {
+  border-inline: 1px solid;
+  margin-inline: 0.15em;
+  padding-inline: 0.15em;
+}

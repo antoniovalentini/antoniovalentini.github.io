@@ -20,7 +20,7 @@ npm run preview
 
 ## Write a post
 
-Create `src/content/blog/NNNN-short-title/index.md` using the next four-digit number. Use `index.mdx` if the post needs components such as `Callout` or `Latex`.
+Create `src/content/blog/NNNN-short-title/index.md` using the next four-digit number. Use `index.mdx` if the post needs components such as `Callout`. Write formulas as [MathML](https://developer.mozilla.org/en-US/docs/Web/MathML), which browsers render natively.
 
 ```yaml
 ---
@@ -92,6 +92,3 @@ main {
   <!-- tags here -->
 </div>
 ```
-### [package.json](./package.json)
-
-Keep `katex` dependency.
