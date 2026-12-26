@@ -1,6 +1,6 @@
 ---
 name: crit-story
-description: "Author a crit story and continue the interactive review loop only when the user explicitly invokes $crit-story or directly asks you to generate a crit story. Do not infer this skill from generic review, PR, or diff-review requests."
+description: "Author a crit story and continue the interactive review loop only when the user explicitly invokes this skill (/crit-story or $crit-story) or directly asks you to generate a crit story. Do not infer this skill from generic review, PR, or diff-review requests."
 ---
 
 # Author a crit story with `crit story`
@@ -66,7 +66,9 @@ printed to stdout as JSON on every attempt, success or failure. If rejected:
 
 **CRITICAL — you MUST run this step after a successful ingest. Do NOT skip it. Do NOT proceed without it.**
 
-Story ingest opens the review UI and exits — it does **not** wait for the human. Run `crit` and wait until it exits:
+Story ingest opens the review UI and exits — it does **not** wait for the human. Run `crit` and wait until it exits. A review can outlast a foreground command
+timeout: if your agent has one, run `crit` as a background task and wait for its
+completion notification (in Claude Code, `run_in_background: true`).
 
 ```bash
 crit
@@ -104,12 +106,12 @@ For each unresolved comment:
 1. Understand what the comment asks for
 2. If it contains a suggestion block, apply that specific change
 3. Revise the referenced source file
-4. Reply with what you did: `crit comment --reply-to <id> --author 'Codex' '<what you did>'` (reply bodies support markdown)
+4. Reply with what you did: `crit comment --reply-to <id> --author '<agent-name>' '<what you did>'` (reply bodies support markdown). Replace `<agent-name>` with your own name, e.g. `Claude` or `Codex`, here and below.
 5. **Do not pass `--resolve`.** Resolving is the reviewer's call. Only add `--resolve` if the user explicitly asks.
 
 
 <important if="you are revising in plan mode">
-Re-emit the revised plan inside `<proposed_plan>...</proposed_plan>` so Crit can review the new version.
+Re-submit the revised plan through your agent's own plan mechanism so Crit can review the new version (Codex: re-emit it inside `<proposed_plan>...</proposed_plan>`; Claude Code: update the plan file and call `ExitPlanMode`).
 </important>
 ### When replying to multiple comments
 
@@ -119,13 +121,13 @@ Use `--json` for a single bulk call instead of one invocation per comment:
 echo '[
   {"reply_to": "c_a1b2c3", "body": "Fixed"},
   {"reply_to": "c_d4e5f6", "body": "Refactored as suggested"}
-]' | crit comment --json --author 'Codex'
+]' | crit comment --json --author '<agent-name>'
 ```
 
 For long or multi-line bodies, write the JSON to a file and pass `--file`. Use `--file`, not a `<` redirect.
 
 ```bash
-crit comment --json --file /tmp/replies.json --author 'Codex'
+crit comment --json --file /tmp/replies.json --author '<agent-name>'
 ```
 
 ## Step 8: Signal completion and start next round
@@ -138,7 +140,7 @@ On subsequent calls, `crit` automatically signals round-complete first, then blo
 
 Tell the user only: **"Replied in Crit. Review the changes in your browser and click Finish Review when ready."** Do not repeat your replies or list the comments in chat. The reviewer reads them in Crit.
 
-**Do NOT proceed until the background `crit` task completes.** When it does, return to Step 6. If the user finishes with zero comments, the review is approved — stop the loop and proceed.
+**Do NOT proceed until `crit` completes.** When it does, return to Step 6. If the user finishes with zero comments, the review is approved — stop the loop and proceed.
 
 ## What this skill does NOT do
 
