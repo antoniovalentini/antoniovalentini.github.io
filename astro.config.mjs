@@ -5,7 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://antoniovalentini.github.io",
+  site: "https://antoniovalentini.com",
   integrations: [mdx(), pagefind()],
   vite: {
     plugins: [tailwindcss()],
